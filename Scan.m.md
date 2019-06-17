@@ -1,1 +1,0 @@
-scan = Scan(input_param)
