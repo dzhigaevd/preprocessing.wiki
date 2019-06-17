@@ -1,6 +1,8 @@
-# Functions
+# Scan.m
 
-## Reading
+## Functions
+
+### Reading
 scan.read_tif 
 
 scan.read_mask
@@ -10,7 +12,7 @@ scan.read_dark_field
 scan.read_white_field
 
 
-## Processing
+### Processing
 scan.average
  
 scan.maximize
@@ -29,7 +31,7 @@ scan.flip('lr')
 
 scan.bin2D(binning_size) 
 
-## Correction
+### Correction
 scan.correct_dark_field
 
 scan.normalize_exposure
@@ -45,10 +47,10 @@ scan.correct_mask_nanomax
 scan.correct_hot_pixel(100,30,0)
 
 
-## Reconstruction -> plan OOP realisation
+### Reconstruction -> plan OOP realisation
 PHASOR_GUI
 
-## Visualisation/plotting
+### Visualisation/plotting
 scan.show_3d
 
 scan.show_data_scroll('log')
@@ -69,7 +71,7 @@ scan.show_dark_field
 
 scan.show_white_field
 
-## Output
+### Output
 scan.save_gif
 
 scan.save_mask
