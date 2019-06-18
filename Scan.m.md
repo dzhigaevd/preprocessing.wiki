@@ -1,4 +1,9 @@
 # Scan.m
+Select beamline you worked with. Allowed values are '34IDC' (APS), 'NanoMAX' (MAX IV), 'P10' (PETRAIII)
+input_param.beamline_id
+
+
+ % or 34IDC (APS)
 
 ## Functions
 
