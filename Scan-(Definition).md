@@ -108,7 +108,7 @@ PHASOR_GUI
 
 `show_data_single('log',1)`
 
-`show_data_average`
+`show_data_average` shows scanmap of the averaged data
 
 `show_data_sum`
 
