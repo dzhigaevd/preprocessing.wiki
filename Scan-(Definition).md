@@ -40,99 +40,123 @@
 
 ## Functions
 
-* `reset` resets all the data of the object to its initial state. 
+#### `reset` resets all the data of the object to its initial state. 
 
 ### Reading
-* `read_tif` loads the data from a .tif-file. 
+#### `read_tif` loads the data from a .tif-file. 
 
-* `read_nanomax_merlin` loads the data from the Merlin detector (specific for NanoMAX).
+#### `read_nanomax_merlin` loads the data from the Merlin detector (specific for NanoMAX).
 
-* `read_nanomax_xspress3` loads the data from the XSPRESS3 detector (specific for NanoMAX).
+#### `read_nanomax_xspress3` loads the data from the XSPRESS3 detector (specific for NanoMAX).
 
-* `read_beam_current` loads the data about the beam current (implemented for only NanoMAX).
+#### `read_beam_current` loads the data about the beam current (implemented for only NanoMAX).
 
-* `read_mask` reads data from the created mask. 
+#### `read_mask` reads data from the created mask. 
 
-* `read_dark_field`
+#### `read_dark_field`
 
-* `read_white_field`
+#### `read_white_field`
 
 
 ### Processing
-* `average` averages the data. 
+#### `average` averages the data. 
  
-* `maximize`
+#### `maximize`
 
-* `minimize`
+#### `minimize`
 
-* `integrate` integrates the data.
+#### `integrate` integrates the data.
 
-* `prepare_3d` creates 3d-data
+#### `prepare_3d` creates 3d-data
 
-* `create_mask`
+#### `create_mask`
  
-* `combine`
+#### `combine`
 
-* `flip('lr') `
+#### `flip('lr') `
 
-* `bin2D(binning_size) `
+#### `bin2D(binning_size) `
 
 ### Correction
-* `correct_dark_field`
+#### `correct_dark_field`
 
-* `normalize_exposure`
+#### `normalize_exposure`
 
-* `correct_white_field`
+#### `correct_white_field`
 
-* `correct_low_cutoff`
+#### `correct_low_cutoff`
 
-* `correct_mask`
+#### `correct_mask`
 
-* `correct_mask_nanomax`
+#### `correct_mask_nanomax`
 
-* `correct_hot_pixel(100,30,0)`
+#### `correct_hot_pixel(100,30,0)`
 
-* `correct_flux` corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
+#### `correct_flux` corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
 
-* `calculate_alignment_shift` calculates and outputs the shift needed for `correct_alignment`. 
+#### `calculate_alignment_shift` calculates and outputs the shift needed for `correct_alignment`. 
 
-* `correct_alignment` aligns the data.
+#### `correct_alignment` aligns the data.
 
 ### Reconstruction -> plan OOP realisation
-* PHASOR_GUI
+#### `PHASOR_GUI
 
 ### Visualisation/plotting
-* `show_3d`
+#### `show_3d`
 
-* `show_data_scroll('log')`
+#### `show_data_scroll('log')`
 
-* `show_data_single('log',1)`
+#### `show_data_single('log',1)`
 
-* `show_data_average`  
+#### `show_data_average`  
 Shows the averaged data.  
 _Syntax:_ `obj.show_data_average(scale)` 
 
 
-* `show_data_sum`
+#### `show_data_sum`
 
-* `show_data_max`
+#### `show_data_max`
 
-* `show_data_min`
+#### `show_data_min`
 
-* `show_data_integral` 
-Shows the integrated data.
+#### `show_data_integral`
+Shows the integrated data.  
+**Syntax:** `scan.show_data_integral(scale)` 
 
-* `show_dark_field`
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `scale` | String | |  |
 
-* `show_white_field`
+#### `show_dark_field`
 
-* `show_scanmap`  
-Shows a map of the scan from the integrated data. Alternative input of coordinates = [xmin xmax ymin ymax] to adjust the unit of the axes form pixels to microns.  
-_Syntax:_ `obj.show_scanmap(coordinates)` 
+#### `show_white_field`
+
+#### `show_scanmap` 
+Shows a map of the scan from the integrated data.  
+**Syntax:** `scan.show_scanmap(coord)` 
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `coord` | Array | | Scan coordinates in microns. Adding `coord` as an input will adjust the axes accordingly. The tick spacing is 10 microns as a default.|
+
 
 ### Output
-* `save_gif`
+#### `save_gif` 
+Saves a gif animation of the data, one frame for each entry (3rd dim of `data`) in the scan.  
+**Syntax:** `scan.save_gif` 
 
-* `save_mask`
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `` | | |  |
 
-* `save_data`
+#### `save_mask`
+Description.  
+**Syntax:** `scan.save_mask` 
+
+#### `save_data`
+Saves the data. The data format is specified by the meta data `data_meta.save_formats` and is by default a .mat-file. The file is saved in the path specified by the meta data `data_meta.save_folder`. The file name is constructed by the meta data `data_meta.sample_name`, `data_meta.scan_number` and `data_meta.detector_id` (_example:_ `Sample1_62_merlin.mat`)    
+**Syntax:** `scan.save_data(user_name)` 
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `user_name` | String | |  |
