@@ -94,9 +94,16 @@
 
 #### `correct_flux` corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
 
-#### `calculate_alignment_shift` calculates and outputs the shift needed for `correct_alignment`. 
+#### `correct_alignment`   
+Aligns the data. Calculates with cross correlation a vector describing the shift      
+**Syntax:** `scan.correct_alignment(Ix, Iy, direction)` 
 
-#### `correct_alignment` aligns the data.
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `Ix` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Interval in x-direction. |
+| `Iy` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Interval in x-direction. |
+| `direction` | String | |![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Alignment direction. |
+
 
 ### Reconstruction -> plan OOP realisation
 #### `PHASOR_GUI
