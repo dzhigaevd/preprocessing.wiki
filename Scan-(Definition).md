@@ -67,7 +67,7 @@
 
 `integrate` integrates the data.
 
-`prepare_3d`
+`prepare_3d` creates 3d-data
 
 `create_mask`
  
