@@ -3,46 +3,23 @@
 
 ## Properties
 
-| Param | Type | Default | Description |
-:--- | :--- | :--- | :---
-| `data` | | | |
-| `data_raw` | | | |
-| `mask` | | | |
-| `crop_flag` | | | |
-| `white_field` | | | |
-| `dark_field` | | | |
-|  | | | |
-|  | | | |
-|  | | | |
-
-`data_max` 
-
-**Title**    
-* `data` contains the data from a scan. This property will be updated after corrections. 
-
-* `data_raw` contains the raw data from a scan. This property will **never** be updated or changed.
-    
-
-**Title**
-
-* 
-
-* `data_min`
-
-* `data_average` contains the averaged data. Averaging can be done with the function `average`.
-
-* `data_binned` contains the binned data. Binning can be done with the function `bin2D`.
-
-* `data_crop`
-
-* `data_3d` contains the prepared 3d data, done by using the function 'prepare_3d'. 
-
-* `data_integral` contains the integrated data. Integration can be done with the function `integrate`.
- 
-**Title**       
-* `data_meta` contains the meta data. The meta data is saved when importing the scan for the first time.  
-
-* `STXMmap`
+| Param | Type | Default | Description | Correlating function |
+:--- | :--- | :---: | :--- | :---
+| `data` | Matrix | | Contains the data from a scan. This property is updated continuously. |
+| `data_raw` | Matrix | | Contains the raw data from a scan. This property is **never** edited.|
+| `mask` | | | | |
+| `crop_flag` | Int | | | |
+| `white_field` | | | | |
+| `dark_field` | | | | |
+| `data_max`  | | | | |
+| `data_min`  | | | | |
+| `data_average` | Matrix | | Contains the averaged data. | `average`|
+| `data_binned`  | Matrix | | Contains the binned data.  | `bin2D`|
+| `data_crop`  | Matrix | | |
+| `data_3d`  | | | Contains 3-dimensional data | `prepare_3d`|
+| `data_integral`  | | | Contains the integrated data. | `integrate` |
+| `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
+| `STXMmap`  | | | | |
 
 
 ## Functions
