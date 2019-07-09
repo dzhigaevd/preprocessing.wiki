@@ -28,7 +28,7 @@
 
 `data_crop`
 
-`data_3d`
+`data_3d` contains the prepared 3d data, done by using the function 'prepare_3d'. 
 
 `data_integral` contains the integrated data. Integration can be done with the function `integrate`.
  
