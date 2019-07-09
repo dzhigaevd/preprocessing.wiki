@@ -4,13 +4,21 @@
 
 ### Input parameters
 
-First, data input routing is needed. You need to specify the full path of the general data folder.   
-**Example:** `input_param.pre_path_data = '/Documents/data/raw/sample1'`  
+#### Data routing 
+You need to specify the full path of the general data folder.   
+_Example:_ `input_param.pre_path_data = '/Documents/data/raw/sample1'`  
+
 For NanoMAX specifically, specifying the path to the master file containing the meta data of all the scans could be useful.  
-**Example:** `input_param.master_file_nanomax = '/Documents/data/raw/sample1/sample1.h5'`
+_Example:_ `input_param.master_file_nanomax = '/Documents/data/raw/sample1/sample1.h5'`
+
+#### Experiment parameters
 
 Specify which beamline you worked with. Allowed values are '34IDC' (APS), 'NanoMAX' (MAX IV), 'P10' (PETRAIII) or 34IDC (APS)  
-**Example:** `input_param.beamline_id = 'nanomax'`
+_Example:_ `input_param.beamline_id = 'nanomax'`
+
+for read_nanomax_merlin, crop flag needs to be specified.
+`input_param.crop_flag         = 0;`
+
 
 Other:  
 `input_param.sample_name = 'Sample1'`  
@@ -24,20 +32,36 @@ For further advanced imports, roi/crop
 After adding the meta data to the input parameters, a `Scan` object can be created. To read data, `create_path` and `read_xxxx` is needed.    
 
 ``` matlab
-scan_d = Scan(input_param); % creates a Scan object
+scan = Scan(input_param); % creates a Scan object
 
-scan_d.create_path(input_param.pre_path_data);
-scan_d.read_nanomax_merlin;
+scan.create_path(input_param.pre_path_data);
+scan.read_nanomax_merlin;
 ```
 
 
 ## Save a scan object
-To not have to import a scan every time, you can save the data to a .mat-file.
+To not have to import a scan every time, you can save the data to a .mat-file. 
+
+If you haven't created the `Scan` object yet, add to the input parameters the path to the folder you want to save in and what format to save to.
 
 ``` matlab
 input_param.save_folder = '/Documents/data/analysis/sample1'    
 input_param.save_formats = 'mat';  
-
 mkdir(input_param.save_folder);
+```
 
+Then, after creating the `Scan` object, use the `save_data` function.
+
+``` matlab
+scan.save_data;
+```
+
+If you already have a created `Scan` object:
+``` matlab
+scan.data_meta.save_folder = fullfile(user_path,'data/analysis/sample_GaSb_W');
+scan.data_meta.save_formats = 'mat';
+scan.data_meta.save_diff = 0;
+    
+mkdir(scan.data_meta.save_folder);
+scan.save_data;
 ```
