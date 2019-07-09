@@ -126,6 +126,8 @@ PHASOR_GUI
 
 `show_white_field`
 
+`show_scanmap` shows a map of the scan from the integrated data. 
+
 ### Output
 `save_gif`
 
