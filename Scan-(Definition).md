@@ -1,9 +1,5 @@
-# Scan.m
-Select beamline you worked with. Allowed values are '34IDC' (APS), 'NanoMAX' (MAX IV), 'P10' (PETRAIII)
-input_param.beamline_id
-
-
- % or 34IDC (APS)
+# Scan (Definition)
+`Scan.m` is the file that defines the class `Scan`. 
 
 ## Properties
 **Title**    
@@ -126,9 +122,8 @@ PHASOR_GUI
 
 `show_white_field`
 
-`show_scanmap` shows a map of the scan from the integrated data. Alternative input of coordinates = [xmin xmax ymin ymax] to adjust the unit of the axes form pixels to microns.
-
-**Syntax** `obj.show_scanmap(coordinates)` 
+`show_scanmap` shows a map of the scan from the integrated data. Alternative input of coordinates = [xmin xmax ymin ymax] to adjust the unit of the axes form pixels to microns.  
+**Syntax:** `obj.show_scanmap(coordinates)` 
 
 ### Output
 `save_gif`
