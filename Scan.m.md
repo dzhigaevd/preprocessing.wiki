@@ -126,7 +126,9 @@ PHASOR_GUI
 
 `show_white_field`
 
-`show_scanmap` shows a map of the scan from the integrated data. 
+`show_scanmap` shows a map of the scan from the integrated data. Alternative input of coordinates = [xmin xmax ymin ymax] to adjust the unit of the axes form pixels to microns.
+
+**Syntax** `obj.show_scanmap(coordinates)` 
 
 ### Output
 `save_gif`
