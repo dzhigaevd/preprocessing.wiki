@@ -75,22 +75,43 @@ prepares 3d-data
 #### `bin2D`  
 
 ### Correction
-#### `correct_dark_field`
+#### `correct_dark_field`  
+Description.  
+**Syntax:** `scan.correct_dark_field`  
 
-#### `normalize_exposure`
+#### `normalize_exposure`  
+Description.  
+**Syntax:** `scan.normalize_exposure`  
 
 #### `correct_white_field`
+Description.  
+**Syntax:** `scan.correct_white_field`  
 
 #### `correct_low_cutoff`
+Description.  
+**Syntax:** `scan.low_cutoff`  
 
 #### `correct_mask`
+Description.  
+**Syntax:** `scan.correct_mask`  
 
 #### `correct_mask_nanomax`
+Description.  
+**Syntax:** `scan.correct_mask_nanomax`  
 
-#### `correct_hot_pixel(100,30,0)`
+#### `correct_hot_pixel`
+Description.  
+**Syntax:** `scan.correct_hot_pixel(x,y,interpolate)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `x` | Int | |  |
+| `y` | Int | |  |
+| `interpolate` | | |  |
 
 #### `correct_flux`  
-corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
+corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.  
+**Syntax:** `scan.correct_flux`
 
 #### `correct_alignment`   
 Aligns the data. Calculates with cross correlation a vector describing the shift      
@@ -103,11 +124,31 @@ Aligns the data. Calculates with cross correlation a vector describing the shift
 | `direction` | String | |![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Alignment direction. |
 
 ### Visualisation/plotting
-#### `show_3d`
+#### `show_3d`  
+Description.  
+**Syntax:** `scan.show_3d(isoVal)`  
 
-#### `show_data_scroll('log')`
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `isoVal` | String | |  |
 
-#### `show_data_single('log',1)`
+#### `show_data_scroll`  
+Description.  
+**Syntax:** `scan.show_data_scroll(scale, max_val)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `scale` | String | |  |
+| `max_val` | Int | |  |
+
+#### `show_data_single`  
+Description.  
+**Syntax:** `scan.show_data_single(scale, index)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `scale` | String | |  |
+| `index` | Int | |  |
 
 #### `show_data_average`  
 Shows the averaged data.  
@@ -125,9 +166,12 @@ Shows the integrated data.
 :--- | :--- | :--- | :---
 | `scale` | String | |  |
 
-#### `show_dark_field`
+#### `show_dark_field`  
+Description
+**Syntax:** `scan.show_dark_field` 
 
-#### `show_white_field`
+#### `show_white_field`  
+**Syntax:** `scan.show_white_field` 
 
 #### `show_scanmap` 
 Shows a map of the scan from the integrated data.  
