@@ -38,30 +38,30 @@ scan.create_path(input_param.pre_path_data);
 scan.read_nanomax_merlin;
 ```
 
+## Saving a scan object
+To not have to import a scan every time you use it, you can save the data to a .mat-file. 
 
-## Save a scan object
-To not have to import a scan every time, you can save the data to a .mat-file. 
-
-If you haven't created the `Scan` object yet, add to the input parameters the path to the folder you want to save in and what format to save to.
+If you haven't created a `Scan` object yet:   
+Add to the input parameters the path to the folder you want to save in and what format to save to. Then, create the object and save. 
 
 ``` matlab
 input_param.save_folder = '/Documents/data/analysis/sample1'    
 input_param.save_formats = 'mat';  
+input_param.save_diff = 0;
+
 mkdir(input_param.save_folder);
-```
 
-Then, after creating the `Scan` object, use the `save_data` function.
-
-``` matlab
 scan.save_data;
 ```
 
 If you already have a created `Scan` object:
+Add the needed parameters to the meta data manually and then save.
 ``` matlab
 scan.data_meta.save_folder = fullfile(user_path,'data/analysis/sample_GaSb_W');
 scan.data_meta.save_formats = 'mat';
 scan.data_meta.save_diff = 0;
     
 mkdir(scan.data_meta.save_folder);
+
 scan.save_data;
 ```
