@@ -13,7 +13,7 @@
 | `dark_field` | | | | |
 | `data_max`  | | | | |
 | `data_min`  | | | | |
-| `data_average` | Matrix | | Contains the averaged data. | [`average`](https://github.com/DzhigaevD/nanomax_preprocessing/wiki/Scan-%28Definition%29/#average) |
+| `data_average` | Matrix | | Contains the averaged data. | [`average`](#average) |
 | `data_binned`  | Matrix | | Contains the binned data.  | `bin2D`|
 | `data_crop`  | Matrix | | |
 | `data_3d`  | | | Contains 3-dimensional data | `prepare_3d`|
