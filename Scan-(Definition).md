@@ -5,7 +5,7 @@
 
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :---: | :--- | :---
-| `data` | Matrix | | Contains the data from a scan. This property is updated continuously. |
+| `data` | Matrix | | Contains the data from a scan. This property is updated when running correction functions. |
 | `data_raw` | Matrix | | Contains the raw data from a scan. This property is **never** edited.|
 | `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
 
