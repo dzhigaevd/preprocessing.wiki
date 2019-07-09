@@ -13,11 +13,11 @@
 | `dark_field` | | | | |
 | `data_max`  | | | | |
 | `data_min`  | | | | |
-| `data_average` | Matrix | | Contains the averaged data. | [`average`](#average) |
+| `data_average` | Matrix | | Contains the averaged data. | [`average`](#average), [`show_data_average`](#show_data_average) |
 | `data_binned`  | Matrix | | Contains the binned data.  | `bin2D`|
 | `data_crop`  | Matrix | | |
 | `data_3d`  | | | Contains 3-dimensional data | `prepare_3d`|
-| `data_integral`  | | | Contains the integrated data. | `integrate` |
+| `data_integral`  | | | Contains the integrated data. | [`integrate`](#integrate), [`show_data_integral`](#show_data_integral)  |
 | `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
 | `STXMmap`  | | | | |
 
