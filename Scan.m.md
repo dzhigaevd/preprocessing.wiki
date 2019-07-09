@@ -5,7 +5,7 @@ input_param.beamline_id
 
  % or 34IDC (APS)
 
-### Properties
+## Properties
 **Title**    
 `data` contains the data from a scan. This property will be updated after corrections. 
 
@@ -44,8 +44,16 @@ input_param.beamline_id
 
 ## Functions
 
+`reset` resets all the data of the object to its initial state. 
+
 ### Reading
 `read_tif`
+
+`read_nanomax_merlin` loads the data from the Merlin detector (specific for NanoMAX).
+
+`read_nanomax_xspress3` loads the data from the XSPRESS3 detector (specific for NanoMAX).
+
+`read_beam_current` loads the data about the beam current (implemented for only NanoMAX).
 
 `read_mask`
 
@@ -88,6 +96,11 @@ input_param.beamline_id
 
 `correct_hot_pixel(100,30,0)`
 
+`correct_flux` corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
+
+`calculate_alignment_shift` calculates and outputs the shift needed for `correct_alignment`. 
+
+`correct_alignment` aligns the data.
 
 ### Reconstruction -> plan OOP realisation
 PHASOR_GUI
