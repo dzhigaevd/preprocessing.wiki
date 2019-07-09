@@ -43,7 +43,8 @@
 
 
 ### Processing
-#### `average` averages the data. 
+#### `average`   
+averages the data. 
  
 #### `maximize`
 
