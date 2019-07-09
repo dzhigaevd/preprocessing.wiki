@@ -108,7 +108,10 @@
 
 * `show_data_single('log',1)`
 
-* `show_data_average` shows scanmap of the averaged data.
+* `show_data_average`  
+Shows the averaged data.  
+_Syntax:_ `obj.show_data_average(scale)` 
+
 
 * `show_data_sum`
 
@@ -116,7 +119,8 @@
 
 * `show_data_min`
 
-* `show_data_integral`
+* `show_data_integral` 
+Shows the integrated data.
 
 * `show_dark_field`
 
@@ -124,7 +128,7 @@
 
 * `show_scanmap`  
 Shows a map of the scan from the integrated data. Alternative input of coordinates = [xmin xmax ymin ymax] to adjust the unit of the axes form pixels to microns.  
-**Syntax:** `obj.show_scanmap(coordinates)` 
+_Syntax:_ `obj.show_scanmap(coordinates)` 
 
 ### Output
 * `save_gif`
