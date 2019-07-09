@@ -2,23 +2,30 @@
 `Scan.m` is the file that defines the class `Scan`. 
 
 ## Properties
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `data` | | | |
+| `data_raw` | | | |
+| `mask` | | | |
+| `crop_flag` | | | |
+| `white_field` | | | |
+| `dark_field` | | | |
+|  | | | |
+|  | | | |
+|  | | | |
+
+`data_max` 
+
 **Title**    
 * `data` contains the data from a scan. This property will be updated after corrections. 
 
 * `data_raw` contains the raw data from a scan. This property will **never** be updated or changed.
     
-**Title**    
-* `mask`   
- 
-* `crop_flag`
 
-* `white_field`
-
-* `dark_field`
-        
 **Title**
 
-* `data_max` 
+* 
 
 * `data_min`
 
