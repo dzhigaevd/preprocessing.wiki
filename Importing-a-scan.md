@@ -19,6 +19,8 @@ _Example:_ `input_param.beamline_id = 'nanomax'`
 for read_nanomax_merlin, crop flag needs to be specified.
 `input_param.crop_flag         = 0;`
 
+Specify what type of detector the data is from
+_Example:_ `input_param.detector_id = 'merlin'`
 
 Other:  
 `input_param.sample_name = 'Sample1'`  
