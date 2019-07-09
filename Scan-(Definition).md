@@ -51,7 +51,7 @@
 
 `read_beam_current` loads the data about the beam current (implemented for only NanoMAX).
 
-`read_mask`
+`read_mask` reads data from the created mask. 
 
 `read_dark_field`
 
