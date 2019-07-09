@@ -7,39 +7,49 @@
 :--- | :--- | :---: | :--- | :---
 | `data` | Matrix | | Contains the data from a scan. This property is updated continuously. |
 | `data_raw` | Matrix | | Contains the raw data from a scan. This property is **never** edited.|
+| `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
+
+| Param | Type | Default | Description | Correlating function |
+:--- | :--- | :---: | :--- | :---
 | `mask` | | | | |
 | `crop_flag` | Int | | | |
 | `white_field` | | | | |
 | `dark_field` | | | | |
+| `STXMmap`  | | | | |
+
+| Param | Type | Default | Description | Correlating function |
+:--- | :--- | :---: | :--- | :---
 | `data_max`  | | | | |
 | `data_min`  | | | | |
 | `data_average` | Matrix | | Contains the averaged data. | [`average`](#average), [`show_data_average`](#show_data_average) |
-| `data_binned`  | Matrix | | Contains the binned data.  | `bin2D`|
+| `data_binned`  | Matrix | | Contains the binned data.  | [`bin2D`](#bin2D)|
 | `data_crop`  | Matrix | | |
-| `data_3d`  | | | Contains 3-dimensional data | `prepare_3d`|
+| `data_3d`  | | | Contains 3-dimensional data | [`prepare3d`](#prepare3d)|
 | `data_integral`  | | | Contains the integrated data. | [`integrate`](#integrate), [`show_data_integral`](#show_data_integral)  |
-| `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
-| `STXMmap`  | | | | |
-
 
 ## Functions
 
 #### `reset` resets all the data of the object to its initial state. 
 
 ### Reading
-#### `read_tif` loads the data from a .tif-file. 
+#### `read_tif`   
+loads the data from a .tif-file. 
 
-#### `read_nanomax_merlin` loads the data from the Merlin detector (specific for NanoMAX).
+#### `read_nanomax_merlin` 
+ loads the data from the Merlin detector (specific for NanoMAX).
 
-#### `read_nanomax_xspress3` loads the data from the XSPRESS3 detector (specific for NanoMAX).
+#### `read_nanomax_xspress3` 
+ loads the data from the XSPRESS3 detector (specific for NanoMAX).
 
-#### `read_beam_current` loads the data about the beam current (implemented for only NanoMAX).
+#### `read_beam_current`  
+ loads the data about the beam current (implemented for only NanoMAX).
 
-#### `read_mask` reads data from the created mask. 
+#### `read_mask` 
+reads data from the created mask. 
 
-#### `read_dark_field`
+#### `read_dark_field`  
 
-#### `read_white_field`
+#### `read_white_field`  
 
 
 ### Processing
@@ -50,17 +60,19 @@ averages the data.
 
 #### `minimize`
 
-#### `integrate` integrates the data.
+#### `integrate`   
+integrates the data.
 
-#### `prepare_3d` creates 3d-data
+#### `prepare_3d`   
+prepares 3d-data
 
-#### `create_mask`
+#### `create_mask` 
  
-#### `combine`
+#### `combine`  
 
-#### `flip('lr') `
+#### `flip('lr')`  
 
-#### `bin2D(binning_size) `
+#### `bin2D`  
 
 ### Correction
 #### `correct_dark_field`
@@ -77,7 +89,8 @@ averages the data.
 
 #### `correct_hot_pixel(100,30,0)`
 
-#### `correct_flux` corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
+#### `correct_flux`  
+corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.
 
 #### `correct_alignment`   
 Aligns the data. Calculates with cross correlation a vector describing the shift      
@@ -89,10 +102,6 @@ Aligns the data. Calculates with cross correlation a vector describing the shift
 | `Iy` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Interval in x-direction. |
 | `direction` | String | |![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Alignment direction. |
 
-
-### Reconstruction -> plan OOP realisation
-#### `PHASOR_GUI
-
 ### Visualisation/plotting
 #### `show_3d`
 
@@ -103,9 +112,6 @@ Aligns the data. Calculates with cross correlation a vector describing the shift
 #### `show_data_average`  
 Shows the averaged data.  
 _Syntax:_ `obj.show_data_average(scale)` 
-
-
-#### `show_data_sum`
 
 #### `show_data_max`
 
