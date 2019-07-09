@@ -65,7 +65,7 @@
 
 `minimize`
 
-`integrate`
+`integrate` integrates the data.
 
 `prepare_3d`
 
