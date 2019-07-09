@@ -5,6 +5,42 @@ input_param.beamline_id
 
  % or 34IDC (APS)
 
+### Properties
+**Title**    
+`data` contains the data from a scan. This property will be updated after corrections. 
+
+`data_raw` contains the raw data from a scan. This property will **never** be updated or changed.
+    
+**Title**    
+`mask`   
+ 
+`crop_flag`
+
+`white_field`
+
+`dark_field`
+        
+**Title**
+`data_max` 
+
+`data_min`
+
+`data_average` contains the averaged data. Averaging can be done with the function `average`.
+
+`data_binned` contains the binned data. Binning can be done with the function `bin2D`.
+
+`data_crop`
+
+`data_3d`
+
+`data_integral` contains the integrated data. Integration can be done with the function `integrate`.
+ 
+**Title**       
+`data_meta` contains the meta data. The meta data is saved when importing the scan for the first time.  
+
+`STXMmap`
+
+
 ## Functions
 
 ### Reading
