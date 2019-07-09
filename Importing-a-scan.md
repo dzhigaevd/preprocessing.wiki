@@ -45,7 +45,7 @@ input_param.nanomax.direct_beam     = [125,275]; % [h,v]
 ```
 
 #### Advanced parameters
-_Example: _ 
+_Example:_ 
 ``` matlab
 input_param.crop_flag         = 1;
 
@@ -58,8 +58,9 @@ input_param.roi               = [1,inf,1,inf];
 ```
 
 ### Creation
-After adding the meta data to the input parameters, a `Scan` object can be created. To read data, `create_path` and `read_xxxx` is needed.    
+After adding the meta data to the input parameters, a `Scan` object can be created. In this example, the data is read with the read_nanomax_merlin function. For more alternatives, check out [Scan (Definition)](https://github.com/DzhigaevD/nanomax_preprocessing/wiki/Scan-(Definition)).
 
+_Example:_
 ``` matlab
 scan = Scan(input_param); % creates a Scan object
 
@@ -71,8 +72,9 @@ scan.read_nanomax_merlin;
 To not have to import a scan every time you use it, you can save the data to a .mat-file. 
 
 If you haven't created a `Scan` object yet:   
-Add to the input parameters the path to the folder you want to save in and what format to save to. Then, create the object and save. 
+Add to the input parameters the path to the folder you want to save in and what format to save to. Then, create the object and save.   
 
+_Example:_
 ``` matlab
 input_param.save_folder = '/Documents/data/analysis/sample1'    
 input_param.save_formats = 'mat';  
@@ -83,8 +85,10 @@ mkdir(input_param.save_folder);
 scan.save_data;
 ```
 
-If you already have a created `Scan` object:
-Add the needed parameters to the meta data manually and then save.
+If you already have a created `Scan` object:  
+Add the needed parameters to the meta data manually and then save.  
+
+_Example:_
 ``` matlab
 scan.data_meta.save_folder = fullfile(user_path,'data/analysis/sample_GaSb_W');
 scan.data_meta.save_formats = 'mat';
