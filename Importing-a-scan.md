@@ -7,9 +7,10 @@
 #### Data routing
 The first input parameters to adjust are the data routing parameters.  
 
-Add the full path of the general data folder as an input parameter.   
+* `pre_path_data`  
+Specify the full path of the general data folder.   
 _Example:_ `input_param.pre_path_data = '/Users/username/Documents/data/raw/sample1'`  
-
+* `master_file_nanomax`  
 For NanoMAX specifically, specifying the path to the master file can be useful. The master file is the .h5-file that contains the general meta data. The scan specific meta data and the data itself is saved in an .hdf5-file for each scan.  
 _Example:_ `input_param.master_file_nanomax = '/Users/username/Documents/data/raw/sample1/sample1.h5'`
 
@@ -31,8 +32,8 @@ Other useful experiment parameters could be:
 _Example:_ `input_param.sample_name = 'Sample1'`  
 * `scan_number`   
 _Example:_ `input_param.scan_number = 62`
-* Beamline specific experiment parameters:
-
+* Beamline specific parameters:  
+_Example:_   
 ``` matlab
 % NanoMAX
 input_param.nanomax.radius          = 0.4; % [m]
