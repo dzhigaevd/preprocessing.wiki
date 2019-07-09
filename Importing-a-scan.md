@@ -4,31 +4,58 @@
 
 ### Input parameters
 
-#### Data routing 
-You need to specify the full path of the general data folder.   
-_Example:_ `input_param.pre_path_data = '/Documents/data/raw/sample1'`  
+#### Data routing
+The first input parameters to adjust are the data routing parameters.  
 
-For NanoMAX specifically, specifying the path to the master file containing the meta data of all the scans could be useful.  
-_Example:_ `input_param.master_file_nanomax = '/Documents/data/raw/sample1/sample1.h5'`
+Add the full path of the general data folder as an input parameter.   
+_Example:_ `input_param.pre_path_data = '/Users/username/Documents/data/raw/sample1'`  
+
+For NanoMAX specifically, specifying the path to the master file can be useful. The master file is the .h5-file that contains the general meta data. The scan specific meta data and the data itself is saved in an .hdf5-file for each scan.  
+_Example:_ `input_param.master_file_nanomax = '/Users/username/Documents/data/raw/sample1/sample1.h5'`
 
 #### Experiment parameters
+After the data routing, add the experiment parameters. The following experiment parameters are required:
 
-Specify which beamline you worked with. Allowed values are '34IDC' (APS), 'NanoMAX' (MAX IV), 'P10' (PETRAIII) or 34IDC (APS)  
+* `beamline_id`  
+Specify the type of beamline used. Allowed values are '34IDC' (APS), 'NanoMAX' (MAX IV), 'P10' (PETRAIII) or 34IDC (APS).  
 _Example:_ `input_param.beamline_id = 'nanomax'`
+* `detector_id`  
+Specify the type of detector used. Allowed values are 'merlin' (NanoMAX) and 'xspress3' (NanoMAX).  
+_Example:_ `input_param.beamline_id = 'merlin'`
+* `crop_flag`  
+Specify if the data has been cropped (= 1) or not (= 0). Needed for `read_nanomax_merlin`.  
+_Example:_ `input_param.crop_flag = 0`
 
-for read_nanomax_merlin, crop flag needs to be specified.
-`input_param.crop_flag         = 0;`
+Other useful experiment parameters could be: 
+* `sample_name`  
+_Example:_ `input_param.sample_name = 'Sample1'`  
+* `scan_number`   
+_Example:_ `input_param.scan_number = 62`
+* Beamline specific experiment parameters:
 
-Specify what type of detector the data is from
-_Example:_ `input_param.detector_id = 'merlin'`
+``` matlab
+% NanoMAX
+input_param.nanomax.radius          = 0.4; % [m]
+input_param.nanomax.delta           = 0.5092; % [deg] rotation of detector around horizontal axis of the sample
+input_param.nanomax.gamma           = 33; % [deg] rotation of detector around vertical axis of the sample
+input_param.nanomax.detector_pitch  = 55e-6; % [m]
+input_param.nanomax.wavelength      = 15000; % [eV]
 
-Other:  
-`input_param.sample_name = 'Sample1'`  
-`input_param.scan_number = 62`
+input_param.nanomax.direct_beam     = [125,275]; % [h,v]
+```
 
-Experiment parameters 
+#### Advanced parameters
+_Example: _ 
+``` matlab
+input_param.crop_flag         = 1;
 
-For further advanced imports, roi/crop
+input_param.start_row         = 39;
+input_param.end_row           = 83;
+input_param.start_column      = 21;
+input_param.end_column        = 194;
+
+input_param.roi               = [1,inf,1,inf];
+```
 
 ### Creation
 After adding the meta data to the input parameters, a `Scan` object can be created. To read data, `create_path` and `read_xxxx` is needed.    
