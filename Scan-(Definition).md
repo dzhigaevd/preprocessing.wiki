@@ -43,7 +43,7 @@
 `reset` resets all the data of the object to its initial state. 
 
 ### Reading
-`read_tif`
+`read_tif` loads the data from a .tif-file. 
 
 `read_nanomax_merlin` loads the data from the Merlin detector (specific for NanoMAX).
 
