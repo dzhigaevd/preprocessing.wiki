@@ -11,21 +11,21 @@
 
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :---: | :--- | :---
-| `mask` | | | | |
+| `mask` | | | Contains the mask | [`read_mask`](#read_mask), [`create_mask`](#create_mask), [`save_mask`](#save_mask), [`correct_mask`](#correct_mask) |
 | `crop_flag` | Logical | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop `](#crop) |
-| `white_field` | | | Contains the white field | [`read_white_field`](#read_white_field), [`correct_white_field `](#correct_white_field), [`show_white_field`](#show_white_field)|
-| `dark_field` | | | Contains the dark field | [`read_dark_field`](#read_dark_field), [`correct_dark_field `](#correct_dark_field), [`show_dark_field`](#show_dark_field) |
+| `white_field` | | | Contains the white field | [`read_white_field`](#read_white_field), [`correct_white_field`](#correct_white_field), [`show_white_field`](#show_white_field)|
+| `dark_field` | | | Contains the dark field | [`read_dark_field`](#read_dark_field), [`correct_dark_field`](#correct_dark_field), [`show_dark_field`](#show_dark_field) |
 | `STXMmap`  | | | | |
 
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :---: | :--- | :---
-| `data_max`  | | | | [`maximize`](#maximize), [`show_data_max`](#show_data_max) |
-| `data_min`  | | | | [`minimize`](#minimize), [`show_data_min`](#show_data_min) |
+| `data_max`  | Array | | | [`maximize`](#maximize), [`show_data_max`](#show_data_max) |
+| `data_min`  | Array | | | [`minimize`](#minimize), [`show_data_min`](#show_data_min) |
 | `data_average` | Matrix | | Contains the averaged data. | [`average`](#average), [`show_data_average`](#show_data_average) |
 | `data_binned`  | Matrix | | Contains the binned data.  | [`bin2D`](#bin2D)|
-| `data_crop`  | Matrix | | |
+| `data_crop`  | Matrix | Contains the cropped data. | [`crop `](#crop) |
 | `data_3d`  | | | Contains 3-dimensional data | [`prepare3d`](#prepare3d)|
-| `data_integral`  | | | Contains the integrated data. | [`integrate`](#integrate), [`show_data_integral`](#show_data_integral)  |
+| `data_integral`  | Matrix | | Contains the integrated data. | [`integrate`](#integrate), [`show_data_integral`](#show_data_integral)  |
 
 ## Functions
 
@@ -47,15 +47,15 @@ Loads the data about the beam current (implemented for only NanoMAX).
 **Syntax:** `scan.read_beam_current`  
 
 #### `read_mask`  
-Reads data from the created mask.   
+Loads a mask into the `mask` property from the path specified in the meta data `data_meta.mask_path`. The mask file can be either a .mat-file or a .tif-file.  
 **Syntax:** `scan.read_mask`  
 
 #### `read_dark_field`  
-Loads a dark field into the `dark_field` property from the path specified in the meta data `data.meta_dark_field_path`. The dark field file can be a .mat-file or a .tif-file.   
+Loads a dark field into the `dark_field` property from the path specified in the meta data `data_meta.dark_field_path`. The dark field file can be either a .mat-file or a .tif-file.     
 **Syntax:** `scan.read_dark_field`  
 
 #### `read_white_field`  
-Loads a white field into the `white_field` property from the path specified in the meta data `data.meta_white_field_path`.  The white field file can be a .mat-file or a .tif-file.  
+Loads a white field into the `white_field` property from the path specified in the meta data `data_meta.white_field_path`.  The white field file can be either a .mat-file or a .tif-file.   
 **Syntax:** `scan.read_white_field`    
 
 #### `create_path`  
