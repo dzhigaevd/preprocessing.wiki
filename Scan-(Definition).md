@@ -88,7 +88,7 @@ Description.
 **Syntax:** `scan.minimize` 
 
 #### `integrate`   
-integrates the data.
+integrates the data.  
 **Syntax:** `scan.integrate(dimsIntegrate)`  
 
 | Param | Type | Default | Description |
@@ -96,11 +96,11 @@ integrates the data.
 | `dimsIntegrate` | Array | |  | 
 
 #### `prepare_3d`   
-prepares 3d-data.  
+prepares 3d-data.   
 **Syntax:** `scan.prepare_3d` 
 
 #### `create_mask`  
-Creates a mask.
+Creates a mask.  
 **Syntax:** `scan.create_mask(dim)`  
 
 | Param | Type | Default | Description |
@@ -112,7 +112,7 @@ Description.
 **Syntax:** `scan.combine`   
 
 #### `flip`
-Flips the data.
+Flips the data.  
 **Syntax:** `scan.flip(dim)`  
 
 | Param | Type | Default | Description |
@@ -120,7 +120,7 @@ Flips the data.
 | `dim` | String | | 'lr' |    
 
 #### `bin2D`  
-Binning.
+Binning.  
 **Syntax:** `scan.bin2D(binning_size)`  
 
 | Param | Type | Default | Description |
