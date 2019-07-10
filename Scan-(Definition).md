@@ -12,7 +12,7 @@
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :---: | :--- | :---
 | `mask` | | | | |
-| `crop_flag` | Int | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop `](#crop) |
+| `crop_flag` | Logical | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop `](#crop) |
 | `white_field` | | | Contains the white field | [`read_white_field`](#read_white_field), [`correct_white_field `](#correct_white_field), [`show_white_field`](#show_white_field)|
 | `dark_field` | | | Contains the dark field | [`read_dark_field`](#read_dark_field), [`correct_dark_field `](#correct_dark_field), [`show_dark_field`](#show_dark_field) |
 | `STXMmap`  | | | | |
