@@ -19,8 +19,8 @@
 
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :---: | :--- | :---
-| `data_max`  | | | | |
-| `data_min`  | | | | |
+| `data_max`  | | | | [`data_max`](#data_max), [`data_max`](#data_max) |
+| `data_min`  | | | | [`data_min`](#data_min), [`data_min`](#data_min) |
 | `data_average` | Matrix | | Contains the averaged data. | [`average`](#average), [`show_data_average`](#show_data_average) |
 | `data_binned`  | Matrix | | Contains the binned data.  | [`bin2D`](#bin2D)|
 | `data_crop`  | Matrix | | |
