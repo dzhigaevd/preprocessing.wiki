@@ -4,13 +4,13 @@
 ## Properties
 
 | Param | Type | Default | Description | Correlating function |
-:--- | :--- | :---: | :--- | :---
+:--- | :--- | :--- | :--- | :---
 | `data` | Matrix | | Contains the data from a scan. This property is updated when running correction functions. |
 | `data_raw` | Matrix | | Contains the raw data from a scan. This property is **never** edited.|
 | `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
 
 | Param | Type | Default | Description | Correlating function |
-:--- | :--- | :---: | :--- | :---
+:--- | :--- | :--- | :--- | :---
 | `mask` | | | Contains the mask | [`read_mask`](#read_mask), [`create_mask`](#create_mask), [`save_mask`](#save_mask), [`correct_mask`](#correct_mask) |
 | `crop_flag` | Logical | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop `](#crop) |
 | `white_field` | | | Contains the white field | [`read_white_field`](#read_white_field), [`correct_white_field`](#correct_white_field), [`show_white_field`](#show_white_field)|
@@ -18,7 +18,7 @@
 | `STXMmap`  | | | | |
 
 | Param | Type | Default | Description | Correlating function |
-:--- | :--- | :---: | :--- | :---
+:--- | :--- | :--- | :--- | :---
 | `data_max`  | Array | | | [`maximize`](#maximize), [`show_data_max`](#show_data_max) |
 | `data_min`  | Array | | | [`minimize`](#minimize), [`show_data_min`](#show_data_min) |
 | `data_average` | Matrix | | Contains the averaged data. | [`average`](#average), [`show_data_average`](#show_data_average) |
