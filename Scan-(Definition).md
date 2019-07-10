@@ -29,13 +29,6 @@
 
 ## Functions
 
-#### `reset`  
-resets all the data of the object to its initial state.    
-**Syntax:** `scan.reset`  
-
-***
-
-
 ### Reading
 #### `read_tif`   
 Loads the data from a .tif-file.  
@@ -143,6 +136,10 @@ Description.
 ***
 
 ### Correction
+#### `reset`  
+Resets the object to its initial state.    
+**Syntax:** `scan.reset`  
+
 #### `normalize_exposure`  
 Description.  
 **Syntax:** `scan.normalize_exposure` 
