@@ -29,50 +29,111 @@
 
 ## Functions
 
-#### `reset` resets all the data of the object to its initial state. 
+#### `reset`  
+resets all the data of the object to its initial state.    
+**Syntax:** `scan.reset`  
 
 ### Reading
 #### `read_tif`   
-loads the data from a .tif-file. 
+Loads the data from a .tif-file.  
+**Syntax:** `scan.read_tif`  
 
 #### `read_nanomax_merlin` 
- loads the data from the Merlin detector (specific for NanoMAX).
+Loads the data from the Merlin detector (specific for NanoMAX).  
+**Syntax:** `scan.read_nanomax_merlin`  
 
 #### `read_nanomax_xspress3` 
- loads the data from the XSPRESS3 detector (specific for NanoMAX).
+Loads the data from the XSPRESS3 detector (specific for NanoMAX).  
+**Syntax:** `scan.read_nanomax_merlin`  
 
 #### `read_beam_current`  
- loads the data about the beam current (implemented for only NanoMAX).
+Loads the data about the beam current (implemented for only NanoMAX).
+**Syntax:** `scan.read_beam_current`  
 
-#### `read_mask` 
-reads data from the created mask. 
+#### `read_mask`  
+Reads data from the created mask.   
+**Syntax:** `scan.read_mask`  
 
 #### `read_dark_field`  
+Description.  
+**Syntax:** `scan.read_dark_field`  
 
 #### `read_white_field`  
+Description.  
+**Syntax:** `scan.read_white_field`    
 
+#### `create_path`  
+Description.  
+**Syntax:** `scan.create_path(path)` 
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `path` | String | |  | 
 
 ### Processing
 #### `average`   
-averages the data. 
- 
-#### `maximize`
+averages the data.  
+**Syntax:** `scan.average(dimsAverage)`  
 
-#### `minimize`
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `dimsAverage` | Array | |  | 
+ 
+#### `maximize``  
+Description.  
+**Syntax:** `scan.maximize` 
+
+#### `minimize``  
+Description.  
+**Syntax:** `scan.minimize` 
 
 #### `integrate`   
 integrates the data.
+**Syntax:** `scan.integrate(dimsIntegrate)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `dimsIntegrate` | Array | |  | 
 
 #### `prepare_3d`   
-prepares 3d-data
+prepares 3d-data.  
+**Syntax:** `scan.prepare_3d` 
 
-#### `create_mask` 
+#### `create_mask`  
+Creates a mask.
+**Syntax:** `scan.create_mask(dim)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `dim` | | |  |  
  
 #### `combine`  
+Description.  
+**Syntax:** `scan.combine`   
 
-#### `flip('lr')`  
+#### `flip`
+Flips the data.
+**Syntax:** `scan.flip(dim)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `dim` | String | | 'lr' |    
 
 #### `bin2D`  
+Binning.
+**Syntax:** `scan.bin2D(binning_size)`  
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `binning_size` | | |  |      
+
+#### `crop`  
+Description.  
+**Syntax:** `scan.crop`  
+
+#### `ndimCOM`  
+Description.  
+**Syntax:** `[COM] = scan.ndimCOM(IN,type)`  
 
 ### Correction
 #### `correct_dark_field`  
@@ -143,7 +204,7 @@ Description.
 
 #### `show_data_single`  
 Description.  
-**Syntax:** `scan.show_data_single(scale, index)`  
+**Syntax:** `handles = scan.show_data_single(scale, index)`  
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
@@ -152,7 +213,7 @@ Description.
 
 #### `show_data_average`  
 Shows the averaged data.  
-_Syntax:_ `obj.show_data_average(scale)` 
+_Syntax:_ `handles = scan.show_data_average(scale)` 
 
 #### `show_data_max`
 
@@ -160,7 +221,7 @@ _Syntax:_ `obj.show_data_average(scale)`
 
 #### `show_data_integral`
 Shows the integrated data.  
-**Syntax:** `scan.show_data_integral(scale)` 
+**Syntax:** `handles = scan.show_data_integral(scale)` 
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
@@ -173,6 +234,10 @@ Description
 #### `show_white_field`  
 **Syntax:** `scan.show_white_field` 
 
+#### `show_fluorescence`  
+Description.
+**Syntax:** `scan.show_fluorescence` 
+
 #### `show_scanmap` 
 Shows a map of the scan from the integrated data.  
 **Syntax:** `scan.show_scanmap(coord)` 
@@ -180,6 +245,14 @@ Shows a map of the scan from the integrated data.
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
 | `coord` | Array | | Scan coordinates in microns. Adding `coord` as an input will adjust the axes accordingly. The tick spacing is 10 microns as a default.|
+
+#### `scan.showScanSTXMLive`  
+Description.
+**Syntax:** `handles = scan.showScanSTXMLive(mode)` 
+
+#### `showScanCOM`  
+Description.
+**Syntax:** `handles = scan.showScanCOM(obj,mode)` 
 
 
 ### Output
