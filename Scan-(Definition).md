@@ -262,7 +262,7 @@ Shows a map of the scan from the integrated data.
 | `coord` | Array | | Scan coordinates in microns. Adding `coord` as an input will adjust the axes accordingly. The tick spacing is 10 microns as a default.|
 
 #### `scan.showScanSTXMLive`  
-Description.
+Description.  
 **Syntax:** `handles = scan.showScanSTXMLive(mode)` 
 
 | Param | Type | Default | Description |
@@ -270,7 +270,7 @@ Description.
 | `handles` | | |  |
 
 #### `showScanCOM`  
-Description.
+Description.  
 **Syntax:** `handles = scan.showScanCOM(mode)` 
 
 | Param | Type | Default | Description |
