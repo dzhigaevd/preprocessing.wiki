@@ -33,6 +33,9 @@
 resets all the data of the object to its initial state.    
 **Syntax:** `scan.reset`  
 
+***
+
+
 ### Reading
 #### `read_tif`   
 Loads the data from a .tif-file.  
@@ -47,7 +50,7 @@ Loads the data from the XSPRESS3 detector (specific for NanoMAX).
 **Syntax:** `scan.read_nanomax_merlin`  
 
 #### `read_beam_current`  
-Loads the data about the beam current (implemented for only NanoMAX).
+Loads the data about the beam current (implemented for only NanoMAX).  
 **Syntax:** `scan.read_beam_current`  
 
 #### `read_mask`  
@@ -70,20 +73,22 @@ Description.
 :--- | :--- | :--- | :---
 | `path` | String | |  | 
 
+***
+
 ### Processing
 #### `average`   
-averages the data.  
+Averages the data.  
 **Syntax:** `scan.average(dimsAverage)`  
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
 | `dimsAverage` | Array | |  | 
  
-#### `maximize``  
+#### `maximize`  
 Description.  
 **Syntax:** `scan.maximize` 
 
-#### `minimize``  
+#### `minimize`  
 Description.  
 **Syntax:** `scan.minimize` 
 
@@ -135,14 +140,16 @@ Description.
 Description.  
 **Syntax:** `[COM] = scan.ndimCOM(IN,type)`  
 
-### Correction
-#### `correct_dark_field`  
-Description.  
-**Syntax:** `scan.correct_dark_field`  
+***
 
+### Correction
 #### `normalize_exposure`  
 Description.  
-**Syntax:** `scan.normalize_exposure`  
+**Syntax:** `scan.normalize_exposure` 
+
+#### `correct_dark_field`  
+Description.  
+**Syntax:** `scan.correct_dark_field`   
 
 #### `correct_white_field`
 Description.  
@@ -184,6 +191,8 @@ Aligns the data. Calculates with cross correlation a vector describing the shift
 | `Iy` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Interval in x-direction. |
 | `direction` | String | |![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Alignment direction. |
 
+***
+
 ### Visualisation/plotting
 #### `show_3d`  
 Description.  
@@ -210,14 +219,23 @@ Description.
 :--- | :--- | :--- | :---
 | `scale` | String | |  |
 | `index` | Int | |  |
+| `handles` | Int | |  |
 
 #### `show_data_average`  
 Shows the averaged data.  
 _Syntax:_ `handles = scan.show_data_average(scale)` 
 
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `handles` | | |  |
+
 #### `show_data_max`
+Description.  
+**Syntax:** `scan.show_data_max` 
 
 #### `show_data_min`
+Description.  
+**Syntax:** `scan.show_data_min` 
 
 #### `show_data_integral`
 Shows the integrated data.  
@@ -250,19 +268,29 @@ Shows a map of the scan from the integrated data.
 Description.
 **Syntax:** `handles = scan.showScanSTXMLive(mode)` 
 
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `handles` | | |  |
+
 #### `showScanCOM`  
 Description.
-**Syntax:** `handles = scan.showScanCOM(obj,mode)` 
+**Syntax:** `handles = scan.showScanCOM(mode)` 
 
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `mode` | | |  |
+| `handles` | | |  |
+
+***
 
 ### Output
 #### `save_gif` 
 Saves a gif animation of the data, one frame for each entry (3rd dim of `data`) in the scan.  
-**Syntax:** `scan.save_gif` 
+**Syntax:** `scan.save_gif(user_name)` 
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `` | | |  |
+| `user_name` | | |  |
 
 #### `save_mask`
 Description.  
