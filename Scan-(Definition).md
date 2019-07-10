@@ -12,9 +12,9 @@
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :---: | :--- | :---
 | `mask` | | | | |
-| `crop_flag` | Int | | | |
-| `white_field` | | | | |
-| `dark_field` | | | | |
+| `crop_flag` | Int | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop `](#crop) |
+| `white_field` | | | Contains the white field | [`read_white_field`](#read_white_field), [`correct_white_field `](#correct_white_field), [`show_white_field`](#show_white_field)|
+| `dark_field` | | | Contains the dark field | [`read_dark_field`](#read_dark_field), [`correct_dark_field `](#correct_dark_field), [`show_dark_field`](#show_dark_field) |
 | `STXMmap`  | | | | |
 
 | Param | Type | Default | Description | Correlating function |
@@ -51,11 +51,11 @@ Reads data from the created mask.
 **Syntax:** `scan.read_mask`  
 
 #### `read_dark_field`  
-Description.  
+Loads a dark field into the `dark_field` property from the path specified in the meta data `data.meta_dark_field_path`. The dark field file can be a .mat-file or a .tif-file.   
 **Syntax:** `scan.read_dark_field`  
 
 #### `read_white_field`  
-Description.  
+Loads a white field into the `white_field` property from the path specified in the meta data `data.meta_white_field_path`.  The white field file can be a .mat-file or a .tif-file.  
 **Syntax:** `scan.read_white_field`    
 
 #### `create_path`  
@@ -243,10 +243,11 @@ Shows the integrated data.
 | `scale` | String | |  |
 
 #### `show_dark_field`  
-Description
+Shows the dark field. The dark field is imported with the function `read_dark_field`.  
 **Syntax:** `scan.show_dark_field` 
 
 #### `show_white_field`  
+Shows the white field. The white field is imported with the function `read_white_field`.
 **Syntax:** `scan.show_white_field` 
 
 #### `show_fluorescence`  
