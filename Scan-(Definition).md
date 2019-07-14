@@ -138,7 +138,11 @@ Description.
 ### Correction
 #### `reset`  
 Resets the object to its initial state.    
-**Syntax:** `scan.reset`  
+**Syntax:** `scan.reset(property)`
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `property` | String | | Sets what property you want to reset. `hard` implies a hard reset, meaning everything except data_raw and data_meta. Leaving it empty resets everything except data, data_raw and data_meta. |
 
 #### `normalize_exposure`  
 Description.  
