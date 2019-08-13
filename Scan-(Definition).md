@@ -3,12 +3,15 @@
 
 ## Properties
 
+### Title
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :--- | :--- | :---
 | `data` | Matrix | | Contains the data from a scan. This property is updated when running correction functions. |
 | `data_raw` | Matrix | | Contains the raw data from a scan. This property is **never** edited.|
-| `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | |
+| `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | 
+| `log` | String | | Contains a log of applied corrections. This property is updated when running correction functions. | |
 
+### Title
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :--- | :--- | :---
 | `mask` | | | Contains the mask | [`read_mask`](#read_mask), [`create_mask`](#create_mask), [`save_mask`](#save_mask), [`correct_mask`](#correct_mask) |
@@ -17,6 +20,7 @@
 | `dark_field` | | | Contains the dark field | [`read_dark_field`](#read_dark_field), [`correct_dark_field`](#correct_dark_field), [`show_dark_field`](#show_dark_field) |
 | `STXMmap`  | | | | |
 
+### Title
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :--- | :--- | :---
 | `data_max`  | Array | | | [`maximize`](#maximize), [`show_data_max`](#show_data_max) |
@@ -29,6 +33,24 @@
 
 ## Functions
 
+### Title
+#### `reset`  
+Resets the object to a previous state.    
+**Syntax:** `scan.reset(property)`
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `property` | String | | Sets what property you want to reset. `hard` implies a hard reset, meaning everything except data_raw and data_meta. Leaving it empty resets everything except data, data_raw and data_meta. |
+
+#### `create_path`  
+Description.  
+**Syntax:** `scan.create_path(path)` 
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `path` | String | | | 
+***
+
 ### Reading
 #### `read_tif`   
 Loads the data from a .tif-file.  
@@ -40,7 +62,11 @@ Loads the data from the Merlin detector (specific for NanoMAX).
 
 #### `read_nanomax_xspress3` 
 Loads the data from the XSPRESS3 detector (specific for NanoMAX).  
-**Syntax:** `scan.read_nanomax_merlin`  
+**Syntax:** `scan.read_nanomax_xpress3`  
+
+#### `read_nanomax_pil100k` 
+Loads the data from the Pilatus detector (specific for NanoMAX).  
+**Syntax:** `scan.read_nanomax_pil100k`  
 
 #### `read_beam_current`  
 Loads the data about the beam current (implemented for only NanoMAX).  
@@ -57,15 +83,6 @@ Loads a dark field into the `dark_field` property from the path specified in the
 #### `read_white_field`  
 Loads a white field into the `white_field` property from the path specified in the meta data `data_meta.white_field_path`.  The white field file can be either a .mat-file or a .tif-file.   
 **Syntax:** `scan.read_white_field`    
-
-#### `create_path`  
-Description.  
-**Syntax:** `scan.create_path(path)` 
-
-| Param | Type | Default | Description |
-:--- | :--- | :--- | :---
-| `path` | String | |  | 
-
 ***
 
 ### Processing
@@ -136,14 +153,6 @@ Description.
 ***
 
 ### Correction
-#### `reset`  
-Resets the object to its initial state.    
-**Syntax:** `scan.reset(property)`
-
-| Param | Type | Default | Description |
-:--- | :--- | :--- | :---
-| `property` | String | | Sets what property you want to reset. `hard` implies a hard reset, meaning everything except data_raw and data_meta. Leaving it empty resets everything except data, data_raw and data_meta. |
-
 #### `normalize_exposure`  
 Description.  
 **Syntax:** `scan.normalize_exposure` 
@@ -179,18 +188,39 @@ Description.
 | `interpolate` | | |  |
 
 #### `correct_flux`  
-corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.  
+Corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.  
 **Syntax:** `scan.correct_flux`
 
-#### `correct_alignment`   
-Aligns the data. Calculates with cross correlation a vector describing the shift      
-**Syntax:** `scan.correct_alignment(Ix, Iy, direction)` 
+#### `drift_align`   
+Corrects the errors in the data due to drift, meaning the data will be aligned. Calculates with cross correlation a vector describing the shift.      
+**Syntax:** `shift = scan.calculate_drift_shift(Ix, Iy, direction)` 
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `Ix` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Interval in x-direction. |
-| `Iy` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Interval in x-direction. |
+| `shift` | Array | | Shift vector.  |
+| `Ix` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Describes what columns that are supposed to be aligned. |
+| `Iy` | Array | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Describes what columns that are supposed to be aligned. |
 | `direction` | String | |![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Alignment direction. |
+
+#### `drift_align`   
+Corrects the errors in the data due to drift, meaning the data will be aligned. Calculates with cross correlation a vector describing the shift.      
+**Syntax:** `scan.drift_align(direction, shift, Ix, Iy)` 
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `direction` | String | |![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Alignment direction. |
+| `shift` | Array | | Shift vector. If set, it will align the data according to that shift vector and not calculate the shift. |
+| `Ix` | Array | | Interval in x-direction. If set, only those columns of the scan will be aligned. |
+| `Iy` | Array | | Interval in y-direction. If set, only those rows of the scan will be aligned. |
+
+#### `cut`   
+Truncates the data corresponding to mask. The mask should be a matrix with the size of the scan map and the value should be set to -1 for each pixel that is supposed to be removed.    
+**Syntax:** `scan.cut(cut_pixels, direction)` 
+
+| Param | Type | Default | Description |
+:--- | :--- | :--- | :---
+| `cut_pixels` | Matrix | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Mask that specifies what should be cut. |
+| `direction` | Matrix | | ![REQUIRED_ICON](https://img.shields.io/badge/Required-RED.svg) Direction that describes if rows (`direction = 'x') or columns (`direction = 'y') are cut. |
 
 ***
 
@@ -244,7 +274,7 @@ Shows the integrated data.
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `scale` | String | |  |
+| `scale` | String | | lin or log |
 
 #### `show_dark_field`  
 Shows the dark field. The dark field is imported with the function `read_dark_field`.  
@@ -255,7 +285,7 @@ Shows the white field. The white field is imported with the function `read_white
 **Syntax:** `scan.show_white_field` 
 
 #### `show_fluorescence`  
-Description.
+Shows the fluorescence spectrum.
 **Syntax:** `scan.show_fluorescence` 
 
 #### `show_scanmap` 
