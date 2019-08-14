@@ -11,10 +11,47 @@
 * [Functions](#Functions)
    * [Title](#Title)
    * [Reading](#Reading)
+     * [`read_tif`](#read_tif), [`read_nanomax_merlin`](#read_nanomax_merlin), [`read_nanomax_xspress3`](#read_nanomax_xspress3), [`read_nanomax_pil100k`](#read_nanomax_pil100k), [`read_beam_current`](#read_beam_current), [`read_mask`](#read_mask), [`read_dark_field`](#read_dark_field), [`read_white_field`](#read_white_field)
    * [Processing](#Processing)
+     * [`average`](#average)
+     * [`integrate`](#integrate)
+     * [`maximize`](#maximize)
+     * [`minimize`](#minimize)
+     * [`prepare_3d`](#prepare_3d)
+     * [`create_mask`](#create_mask)
+     * [`combine`](#combine)
+     * [`flip`](#flip)
+     * [`bin2D`](#bin2D)
+     * [`crop`](#crop)
+     * [`ndimCOM`](#ndimCOM)
    * [Correction](#Correction)
+     * [`normalize_exposure`](#normalize_exposure)
+     * [`correct_dark_field`](#correct_dark_field)
+     * [`correct_white_field`](#correct_white_field)
+     * [`correct_low_cutoff`](#correct_low_cutoff)
+     * [`correct_mask`](#correct_mask)
+     * [`correct_mask_nanomax`](#correct_mask_nanomax)
+     * [`correct_hot_pixel`](#correct_hot_pixel)
+     * [`correct_flux`](#correct_flux)
+     * [`calculate_drift_shift`](#calculate_drift_shift)
+     * [`drift_align `](#drift_align)
+     * [`cut`](#cut)
    * [Visualisation](#Visualisation)
+     * [`show_3d`](#show_3d)
+     * [`show_data_scroll`](#show_data_scroll)
+     * [`show_data_single`](#show_data_single)
+     * [`show_data_average`](#show_data_average)
+     * [`show_data_max`](#show_data_max)
+     * [`show_data_min`](#show_data_min)
+     * [`show_data_integral`](#show_data_integral)
+     * [`show_dark_field`](#show_dark_field)
+     * [`show_white_field`](#show_white_field)
+     * [`show_fluorescence`](#show_fluorescence)
+     * [`show_scanmap`](#show_scanmap)
    * [Output](#Output)
+     * [`save_data`](#save_data)
+     * [`save_gif`](#save_gif)
+     * [`save_mask`](#save_mask)
 
 ## Properties
 
@@ -206,7 +243,7 @@ Description.
 Corrects the errors in the data due to varying photon flux. Updates the value of the property `data`.  
 **Syntax:** `scan.correct_flux`
 
-#### `drift_align`   
+#### `calculate_shift_drift`   
 Corrects the errors in the data due to drift, meaning the data will be aligned. Calculates with cross correlation a vector describing the shift.      
 **Syntax:** `shift = scan.calculate_drift_shift(Ix, Iy, direction)` 
 
