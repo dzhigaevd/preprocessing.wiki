@@ -1,9 +1,24 @@
 # Scan (Definition)
 `Scan.m` is the file that defines the class `Scan`. 
 
+## Contents
+
+* [Contents](#Contents)
+* [Properties](#Properties)
+   * [Main properties](#Main-properties)
+   * [Masks](#Masks)
+   * [Secondary data](#Secondary-data)
+* [Functions](#Functions)
+   * [Title](#Title)
+   * [Reading](#Reading)
+   * [Processing](#Processing)
+   * [Correction](#Correction)
+   * [Visualisation](#Visualisation)
+   * [Output](#Output)
+
 ## Properties
 
-### Title
+### Main properties
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :--- | :--- | :---
 | `data` | Matrix | | Contains the data from a scan. This property is updated when running correction functions. |
@@ -11,23 +26,23 @@
 | `data_meta`  | 1x1 struct | | Contains the meta data. The meta data is saved when importing the scan for the first time. | 
 | `log` | String | | Contains a log of applied corrections. This property is updated when running correction functions. | |
 
-### Title
+### Masks
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :--- | :--- | :---
 | `mask` | | | Contains the mask | [`read_mask`](#read_mask), [`create_mask`](#create_mask), [`save_mask`](#save_mask), [`correct_mask`](#correct_mask) |
-| `crop_flag` | Logical | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop `](#crop) |
+| `crop_flag` | Logical | | Describes whether the data has been cropped (=1) or not (=0).  |  [`crop`](#crop) |
 | `white_field` | | | Contains the white field | [`read_white_field`](#read_white_field), [`correct_white_field`](#correct_white_field), [`show_white_field`](#show_white_field)|
 | `dark_field` | | | Contains the dark field | [`read_dark_field`](#read_dark_field), [`correct_dark_field`](#correct_dark_field), [`show_dark_field`](#show_dark_field) |
 | `STXMmap`  | | | | |
 
-### Title
+### Secondary data
 | Param | Type | Default | Description | Correlating function |
 :--- | :--- | :--- | :--- | :---
 | `data_max`  | Array | | | [`maximize`](#maximize), [`show_data_max`](#show_data_max) |
 | `data_min`  | Array | | | [`minimize`](#minimize), [`show_data_min`](#show_data_min) |
 | `data_average` | Matrix | | Contains the averaged data. | [`average`](#average), [`show_data_average`](#show_data_average) |
 | `data_binned`  | Matrix | | Contains the binned data.  | [`bin2D`](#bin2D)|
-| `data_crop`  | Matrix | Contains the cropped data. | [`crop `](#crop) |
+| `data_crop`  | Matrix || Contains the cropped data. | [`crop `](#crop) |
 | `data_3d`  | | | Contains 3-dimensional data | [`prepare3d`](#prepare3d)|
 | `data_integral`  | Matrix | | Contains the integrated data. | [`integrate`](#integrate), [`show_data_integral`](#show_data_integral)  |
 
@@ -35,15 +50,15 @@
 
 ### Title
 #### `reset`  
-Resets the object to a previous state.    
+Resets the object to an initial state.    
 **Syntax:** `scan.reset(property)`
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `property` | String | | Sets what property you want to reset. `hard` implies a hard reset, meaning everything except data_raw and data_meta. Leaving it empty resets everything except data, data_raw and data_meta. |
+| `property` | String | | Sets what property you want to reset. As a default, only the secondary data is reset. `hard` implies a hard reset, meaning `data` will be reset as well and the scan will be just as imported. |
 
 #### `create_path`  
-Description.  
+Creates the path.  
 **Syntax:** `scan.create_path(path)` 
 
 | Param | Type | Default | Description |
@@ -53,19 +68,19 @@ Description.
 
 ### Reading
 #### `read_tif`   
-Loads the data from a .tif-file.  
+Loads data from a .tif-file.  
 **Syntax:** `scan.read_tif`  
 
 #### `read_nanomax_merlin` 
-Loads the data from the Merlin detector (specific for NanoMAX).  
+Loads the detector data from the Merlin detector (specific for NanoMAX).  
 **Syntax:** `scan.read_nanomax_merlin`  
 
 #### `read_nanomax_xspress3` 
-Loads the data from the XSPRESS3 detector (specific for NanoMAX).  
+Loads the detector data from the XSPRESS3 detector (specific for NanoMAX).  
 **Syntax:** `scan.read_nanomax_xpress3`  
 
 #### `read_nanomax_pil100k` 
-Loads the data from the Pilatus detector (specific for NanoMAX).  
+Loads the detector data from the Pilatus detector (specific for NanoMAX).  
 **Syntax:** `scan.read_nanomax_pil100k`  
 
 #### `read_beam_current`  
@@ -77,41 +92,41 @@ Loads a mask into the `mask` property from the path specified in the meta data `
 **Syntax:** `scan.read_mask`  
 
 #### `read_dark_field`  
-Loads a dark field into the `dark_field` property from the path specified in the meta data `data_meta.dark_field_path`. The dark field file can be either a .mat-file or a .tif-file.     
+Loads a dark field into the `dark_field` property from the path specified in the meta data `data_meta.dark_field_path`. The dark field file can be either a .mat-file or a .tif-file. The dark field is the detector image with no beam. It should be completely black if perfect.      
 **Syntax:** `scan.read_dark_field`  
 
 #### `read_white_field`  
-Loads a white field into the `white_field` property from the path specified in the meta data `data_meta.white_field_path`.  The white field file can be either a .mat-file or a .tif-file.   
+Loads a white field into the `white_field` property from the path specified in the meta data `data_meta.white_field_path`.  The white field file can be either a .mat-file or a .tif-file. The white field is the detector image when everything scatters. It should be completely white if perfect.   
 **Syntax:** `scan.read_white_field`    
 ***
 
 ### Processing
 #### `average`   
-Averages the data.  
+Averages the data in the specified dimension. The averaged data will be saved in the secondary data property `data_average`.  
 **Syntax:** `scan.average(dimsAverage)`  
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `dimsAverage` | Array | |  | 
- 
-#### `maximize`  
-Description.  
-**Syntax:** `scan.maximize` 
-
-#### `minimize`  
-Description.  
-**Syntax:** `scan.minimize` 
+| `dimsAverage` | Array | | Specifies what dimensions that will be averaged. | 
 
 #### `integrate`   
-integrates the data.  
+Integrates the data in the specified dimension. The integrated data will be saved in the secondary data property `data_integral`.  
 **Syntax:** `scan.integrate(dimsIntegrate)`  
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `dimsIntegrate` | Array | |  | 
+| `dimsIntegrate` | Array | | Specifies what dimensions that will be integrated. | 
+ 
+#### `maximize`  
+Calculates the maximum value of each frame and saves it in the secondary data property `data_max`.  
+**Syntax:** `scan.maximize` 
+
+#### `minimize`  
+Calculates the minimum value of each frame and saves it in the secondary data property `data_min`.  
+**Syntax:** `scan.minimize` 
 
 #### `prepare_3d`   
-prepares 3d-data.   
+Prepares 3d-data.   
 **Syntax:** `scan.prepare_3d` 
 
 #### `create_mask`  
@@ -132,15 +147,15 @@ Flips the data.
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `dim` | String | | 'lr' |    
+| `dim` | String | | Sets if the data is supposed to be flipped left-right (`dim = 'lr'`) or up-down (`dim = 'ud'`) |    
 
 #### `bin2D`  
-Binning.  
+Bins the data in 2D which reduces the total amount of pixels. For example, if `binning_size` is set to two, a square of 2x2 pixels will be integrated into one. The resulting detector image will have reduced in size by four.   
 **Syntax:** `scan.bin2D(binning_size)`  
 
 | Param | Type | Default | Description |
 :--- | :--- | :--- | :---
-| `binning_size` | | |  |      
+| `binning_size` | | | Specifies the size of the cluster that will be integrated into one. |      
 
 #### `crop`  
 Description.  
@@ -158,11 +173,11 @@ Description.
 **Syntax:** `scan.normalize_exposure` 
 
 #### `correct_dark_field`  
-Description.  
+Corrects the data according to the dark field mask.  
 **Syntax:** `scan.correct_dark_field`   
 
 #### `correct_white_field`
-Description.  
+Corrects the data according to the white field mask.  
 **Syntax:** `scan.correct_white_field`  
 
 #### `correct_low_cutoff`
@@ -224,7 +239,7 @@ Truncates the data corresponding to mask. The mask should be a matrix with the s
 
 ***
 
-### Visualisation/plotting
+### Visualisation
 #### `show_3d`  
 Description.  
 **Syntax:** `scan.show_3d(isoVal)`  
