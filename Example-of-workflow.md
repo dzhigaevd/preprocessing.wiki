@@ -1,9 +1,11 @@
 # Strain Calculation
 
-In the folder _Examples_ the three following scripts will be found: `import_scan.m`, `alignment.m`
+In the folder _Examples_ the three following scripts are found: `import_scan.m`, `alignment.m`
 and `qspace_calculation.m`.
 
 ## Importing
+
+The first thing to do is to configure the neccessary paths. `user_path` is the general path for the user and is just used to simplify the remaining paths. In this case, the nanomax_preprocessing directory is in the _Documents_ folder. `data_path` refers to the path to where the raw data is stored, which in this case is another user's files. Then, the `nanomax_preprocessing` directory is added to the MATLAB path in order to use the functions and class definition.
 
 ``` matlab
 clear;
@@ -12,7 +14,7 @@ clc;
 
 user_path = '/home/jlastow/Documents/';
 data_path = '/lunarc/nobackup/users/dzhigd/Data/MAXIV/NanoMax/2019032008/raw/sample_GaSb_W';
-nanomax_preprocessing_path = '/home/jlastow/Documents/nanomax_preprocessing';
+nanomax_preprocessing_path = fullfile(user_path,'nanomax_preprocessing');
 
 % add class definitions and functions 
 addpath(fullfile(nanomax_preprocessing_path,'functions'));
@@ -20,6 +22,8 @@ addpath(fullfile(nanomax_preprocessing_path,'functions/openFunctions'));
 addpath(fullfile(nanomax_preprocessing_path,'classDef'));
 addpath(fullfile(nanomax_preprocessing_path,'gui'));
 ```
+
+Then, a batch is initialized. An array of scan numbers to process is created. For the batch of scans chosen, the variable _gonphi_, which is specific for NanoMAX, ranges from 5 to 5.60. 
 
 ``` matlab
 % Batch initialization 
@@ -30,6 +34,7 @@ gonphis      = [5 5.02 5.04 5.06 5.08 5.10 5.12 5.14 5.16 5.18 5.20 5.22 5.24 5.
                 5.30 5.32 5.34 5.36 5.38 5.40 5.42 5.44 5.46 5.48 5.50 5.52 5.54 5.56...
                 5.58 5.60]; 
 ```
+For each scan in the array created before, the following procedure is employed. 
 
 ``` matlab
 for scanN = 1:numel(scan_numbers)
