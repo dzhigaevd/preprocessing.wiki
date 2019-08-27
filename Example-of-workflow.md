@@ -5,7 +5,7 @@ and `qspace_calculation.m`.
 
 ## Importing
 
-The first thing to do is to configure the neccessary paths. `user_path` is the general path for the user and is just used to simplify the remaining paths. In this case, the nanomax_preprocessing directory is in the _Documents_ folder. `data_path` refers to the path to where the raw data is stored, which in this case is another user's files. Then, the `nanomax_preprocessing` directory is added to the MATLAB path in order to use the functions and class definition.
+The first thing to do is to configure the neccessary paths. `user_path` is the general path for the user and is just used to simplify the remaining paths. `nanomax_preprocessing_path` refers to the path of the nanomax_preprocessing directory. In this case, it is in the user's _Documents_ folder. `data_path` refers to the path to where the raw data is stored, which in this case is another user's files. Then, the `nanomax_preprocessing` directory is added to the MATLAB path in order to use the functions and class definition.
 
 ``` matlab
 clear;
@@ -23,7 +23,7 @@ addpath(fullfile(nanomax_preprocessing_path,'classDef'));
 addpath(fullfile(nanomax_preprocessing_path,'gui'));
 ```
 
-Then, a batch is initialized. An array of scan numbers to process is created. For the batch of scans chosen, the variable _gonphi_, which is specific for NanoMAX, ranges from 5 to 5.60. 
+After that, a batch is initialized. An array of scan numbers to process is created. For the batch of scans chosen (185-215), the variable _gonphi_, which is specific for NanoMAX, ranges from 5 to 5.60. 
 
 ``` matlab
 % Batch initialization 
@@ -34,7 +34,7 @@ gonphis      = [5 5.02 5.04 5.06 5.08 5.10 5.12 5.14 5.16 5.18 5.20 5.22 5.24 5.
                 5.30 5.32 5.34 5.36 5.38 5.40 5.42 5.44 5.46 5.48 5.50 5.52 5.54 5.56...
                 5.58 5.60]; 
 ```
-For each scan in the array created before, the following procedure is employed. 
+For each scan in the array created before, the following procedure is employed. Generic input parameters are stored in `input_param`. More information about importing scans can be found on the wiki page [Importing a scan](https://github.com/DzhigaevD/nanomax_preprocessing/wiki/Importing-a-scan). In this case, the batch of scans have fluorescence data from the xspress3 detector and diffraction data from the merlin detector. The pil100k detector is not used and is therefore commented out. Some corrections to the data are made before saving. 
 
 ``` matlab
 for scanN = 1:numel(scan_numbers)
@@ -63,7 +63,6 @@ for scanN = 1:numel(scan_numbers)
 
     mkdir(input_param.save_folder);
     
-
     input_param.detector_id         = 'merlin';
     scan_d = Scan(input_param);
     
@@ -104,6 +103,10 @@ end
 ```
 
 ## Alignment
+Due to the inherent effects of the measurement, alignment has to be done. First, the scans are aligned in themselves in order to appear straight. Then, they are aligned in respect to each other.
+
+The array `scan_numbers` is set to specify which scans are to be aligned for drift. `path` refers to where the .mat-files are stored after importing. The scan is then loaded, aligned and saved.  
+ 
 ``` matlab
 %% Align drift
 clc;
@@ -121,6 +124,8 @@ for i=1:length(scan_numbers)
     i
 end
 ```
+
+Then, again, the array `scan_numbers` is set to specify which scans are to be aligned. The function `align_scans` needs two input arguments, `template` and `compare`. `template` is an array of one scan to which all other scans will be compared to. `compare` is an array of the remaining scans. They are then aligned and saved.
 
 ``` matlab
 %% Align angles
@@ -157,6 +162,8 @@ for i=1:length(scan_numbers)
 end
 ```
 
+Each scan is connected to a certain angle (_gonphi_). When the batch of scans is aligned, the data will be cropped in a way that the remaining data for each scan share the same dimensions. In this way, they can all be stored in one 5D-matrix where the 5th dimension is the _gonphi_ angle.  
+
 ``` matlab
 %% Construct 5D matrix
 
@@ -168,13 +175,14 @@ scan_numbers = 185:215;
 for i=1:length(scan_numbers)
     path = sprintf('/home/jlastow/Documents/data/analysis/sample_GaSb_W/Sample1_%d/Sample1_%d_merlin.mat',scan_numbers(i),scan_numbers(i));
     load(path);
-    %scans(i) = obj;
     fprintf('Loaded scan %d/%d', i, length(scan_numbers))
     data(:,:,:,:,i) = obj.data;
 end
 
 save('data185to215', 'data', '-v7.3')
 ```
+
+To visualize the completeness of the data, a rocking curve is constructed. Each scan is integrated in four dimensions. The data point is stored in an array `integrated`, one data point for each angle. The rocking curve is then plotted. 
 
 ``` matlab
 %% Rocking curve
@@ -194,8 +202,8 @@ end
 
 plot(integrated)
 ```
+When plotting the rocking curve, we noticed that scans 203-207 had a much lower intensity. To double check for errors, the flux was plotted to see if there was a dip in photon flux during those scans.
 
-We noticed that 203-207 in the rocking curve had a much lower intensity. 
 ``` matlab
 %% Flux
 
@@ -221,9 +229,9 @@ figure();
 plot(flux_val)
 ```
 
+When the 5D matrix is constructed, the batch is ready for Q-space calculation. 
 
 ## Qspace Calculation
-
 
 %% Binning
 ``` matlab
