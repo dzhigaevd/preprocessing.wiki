@@ -234,8 +234,8 @@ When the 5D matrix is constructed, the batch is ready for Q-space calculation.
 
 Because we are working with large matrices, binning could sometimes be necessary. In this case, `binning_size` is set to 4, meaning that the resolution of the data will be reduced by a factor of 16.
 
-%% Binning
 ``` matlab
+%% Binning
 binning_size = 4;
 data_unbinned = data;
 
@@ -438,4 +438,133 @@ dqZ = scaleCoefficient*(2*pi*nanomax.detector_pitch/(nanomax.radius*wavelength))
 
 [Qx,Qy,Qz] = meshgrid(min(qx(:)):dqX:max(qx(:)), min(qy(:)):dqY:max(qy(:)),min(qz(:)):dqZ:max(qz(:)));
 mkdir('Documents/data/analysis/qspace_full');
+```
+```matlab
+%% ... and interpolation (which takes forever)
+for ii = 1:size(data,4)
+    tic;
+    parfor (jj = 1:size(data,3),30)  
+        t = squeeze(data(:,:,jj,ii,:));          
+        F = TriScatteredInterp(qx(:),qy(:),qz(:),t(:));       
+        lab_data = F(Qx,Qy,Qz);
+        lab_data(isnan(lab_data))=0;
+%                 denom = sum(lab_data(:));
+%                 COM_qx(jj,ii) = sum(sum(sum(lab_data.*Qx)))/denom;
+%                 COM_qz(jj,ii) = sum(sum(sum(lab_data.*Qz)))/denom;
+%                 COM_qy(jj,ii) = sum(sum(sum(lab_data.*Qy)))/denom;
+
+        q_data(:,:,jj,ii,:) = lab_data;
+            %sprintf('Done [%d %d] /n',jj,ii);
+            %com_data(:,jj,ii) = ndimCOM(lab_data,'auto');
+    end    
+    toc
+end
+   
+save('Documents/data/analysis/qspace_full/q_data.mat','q_data','-v7.3');
+% save('Documents/data/analysis/qspace_full/com_qx.mat','COM_qx','-v7.3');
+% save('Documents/data/analysis/qspace_full/com_qz.mat','COM_qz','-v7.3');
+% save('Documents/data/analysis/qspace_full/com_qy.mat','COM_qy','-v7.3');
+```
+
+```matlab
+%%  Visualisation (3D Bragg peak)
+clc;
+
+v(:,:,:) = q_data(:,:,1,1,:);
+
+p = patch(isosurface(Qx,Qy,Qz,v));
+hold on;
+
+m = data(:,:,1,1,1);
+%scatter3(QSample(1,:,15),QSample(2,:,15),QSample(3,:,15),10,m(:),'fill','s');
+
+% Plot settings
+p.FaceColor = 'blue';
+p.EdgeColor = 'none';
+p.FaceVertexAlphaData = 0.5;
+p.FaceAlpha = 'flat'; 
+xlabel('Qx')
+ylabel('Qy')
+zlabel('Qz')
+daspect([1 1 1])
+%view(0,90); % Along beam direction
+view(3);
+axis tight
+camlight 
+lighting gouraud
+```
+
+```matlab
+%% Strain and tilt
+
+clc;
+
+q_data_average = squeeze(mean(q_data,[3 4])); 
+v = q_data_average;
+
+COM_average = centerofmass(Qx,Qy,Qz,v);
+
+figure();
+p = patch(isosurface(Qx,Qy,Qz,v));
+hold on;
+plot3(out(1),out(2),out(3),'g*');
+
+% Plot settings
+p.FaceColor = 'blue';
+p.EdgeColor = 'none';
+p.FaceVertexAlphaData = 0.5;
+p.FaceAlpha = 'flat'; 
+xlabel('Qx')
+ylabel('Qy')
+zlabel('Qz')
+daspect([1 1 1])
+%view(0,90); % Along beam direction
+view(3);
+axis tight
+camlight 
+lighting gouraud
+
+for i=1:size(q_data,3)
+    for j=1:size(q_data,4)
+        v(:,:,:) = q_data(:,:,i,j,:);
+        COM = centerofmass(Qx,Qy,Qz,v);
+        COMx = COM(1);
+        COMy = COM(2);
+        COMz = COM(3);
+        
+        q_mod_average = sqrt(COM_average(1)^2+COM_average(2)^2+COM_average(3)^2);
+        q_mod = sqrt(COMx.^2+COMy.^2+COMz.^2);
+
+        q_tilt_z(i,j) = asind(COMy./q_mod)-atand(COM_average(2)/COM_average(1));
+        q_tilt_y(i,j) = asind((COMz)./q_mod)-atand(COM_average(3)/COM_average(1));
+        q_strain(i,j) = q_mod_average./q_mod-1;
+    end
+end
+
+for ii = 1:size(q_data,4)
+    for jj = 1:size(q_data,3)
+        map(ii,jj)= sum(sum(sum(squeeze(q_data(:,:,jj,ii,:)))));
+    end
+end
+%%
+map_threshold = 1.2e+06;
+map_show = map>map_threshold;
+%map_show = ones(10,13);
+
+figure(); 
+im0 = subplot(1,4,1); imagesc(map'.*map_show');
+cmap = jet(256); cmap(1,:) = [0,0,0]; colormap(im0, cmap); colorbar; 
+axis image; title('Bragg intensity');
+
+im1 = subplot(1,4,2); imagesc(q_tilt_z.*map_show'); 
+cmap = jet(256); cmap(179,:) = [0,0,0]; colormap(im1, cmap); colorbar; 
+axis image; title('Tilt (y), [deg]');
+
+im2 = subplot(1,4,3); imagesc(q_tilt_y.*map_show'); 
+cmap = jet(256); cmap(1,:) = [0,0,0]; colormap(im2, cmap); colorbar; 
+axis image; title('Tilt (z), [deg]');
+
+im3 = subplot(1,4,4); imagesc(100*q_strain.*map_show'); 
+cmap = jet(256); cmap(62,:) = [0,0,0]; colormap(im3, cmap); colorbar; 
+axis image; title('Strain, [%]');
 ```
