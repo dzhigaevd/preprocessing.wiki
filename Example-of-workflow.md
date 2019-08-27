@@ -229,9 +229,10 @@ figure();
 plot(flux_val)
 ```
 
+## Qspace Calculation
 When the 5D matrix is constructed, the batch is ready for Q-space calculation. 
 
-## Qspace Calculation
+Because we are working with large matrices, binning could sometimes be necessary. In this case, `binning_size` is set to 4, meaning that the resolution of the data will be reduced by a factor of 16.
 
 %% Binning
 ``` matlab
